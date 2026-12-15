@@ -1,0 +1,31 @@
+{
+	"name": "pi-nushell",
+	"version": "0.1.0",
+	"description": "Nushell mode for pi: a nushell tool instead of bash, a minimal prompt, and a meter that rolls up usage from nested pi runs.",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lavilao/pi-nushell.git"
+	},
+	"homepage": "https://github.com/lavilao/pi-nushell#readme",
+	"bugs": { "url": "https://github.com/lavilao/pi-nushell/issues" },
+	"keywords": ["pi-package", "pi", "nushell", "nu", "freehand", "agent", "harness"],
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"files": ["src/**/*.ts", "!src/**/*.test.ts", "README.md", "LICENSE"],
+	"pi": {
+		"extensions": ["./src/index.ts"]
+	},
+	"scripts": {
+		"link": "ln -sfn \"$PWD\" ~/.pi/agent/extensions/pi-nushell",
+		"unlink": "rm -f ~/.pi/agent/extensions/pi-nushell",
+		"smoke": "bun src/shell.smoke.ts"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*",
+		"typebox": "*"
+	}
+}
