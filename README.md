@@ -15,7 +15,11 @@ PI_NUSHELL=1 pi                                # same as --nushell; inherited by
 ## Install
 
 ```bash
-# Linked from this checkout, so edits take effect on the next start or /reload
+# As a pi package, tracked from main
+pi install git:github.com/lavilao/pi-nushell
+
+# From a clone, linked so edits take effect on the next start or /reload
+git clone https://github.com/lavilao/pi-nushell ~/Projects/pi-nushell
 ln -sfn ~/Projects/pi-nushell ~/.pi/agent/extensions/pi-nushell
 
 # Or for one run only, without installing (children will not load it)
